@@ -23,3 +23,16 @@
 [submodule "submodules/logos-execution-zone-module"]
 	path = submodules/logos-execution-zone-module
 	url = https://github.com/logos-blockchain/logos-execution-zone-module
+[submodule "submodules/logos-monero-attestation"]
+	path = submodules/logos-monero-attestation
+	url = https://github.com/marclawclaw/logos-monero-attestation
+	module = module
+[submodule "submodules/logos-xmr-fundraise"]
+	path = submodules/logos-xmr-fundraise
+	url = https://github.com/marclawclaw/logos-xmr-fundraise
+	branch = main
+	module = module
+[submodule "submodules/logos-monero-wallet-backend"]
+	path = submodules/logos-monero-wallet-backend
+	url = https://github.com/marclawclaw/logos-monero-wallet-backend
+	branch = automation
