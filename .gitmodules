@@ -36,3 +36,7 @@
 	path = submodules/logos-monero-wallet-backend
 	url = https://github.com/marclawclaw/logos-monero-wallet-backend
 	branch = automation
+[submodule "submodules/logos-monero-wallet-ui"]
+	path = submodules/logos-monero-wallet-ui
+	url = https://github.com/marclawclaw/logos-monero-wallet-ui
+	branch = zxmr-intents
