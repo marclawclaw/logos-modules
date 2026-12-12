@@ -40,6 +40,14 @@ jobs:
           # Every `path = submodules/<repo>` entry in .gitmodules.
           paths="$(git config --file .gitmodules --get-regexp 'submodule\..*\.path$' 2>/dev/null \
                    | awk '{print $2}' | sort -u || true)"
+          # A submodule whose module is not at its root names the
+          # subdirectory with `module = <dir>` in .gitmodules.
+          resolved=""
+          for p in ${paths}; do
+            sub="$(git config --file .gitmodules --get "submodule.${p}.module" || true)"
+            resolved="${resolved} ${p}${sub:+/${sub}}"
+          done
+          paths="${resolved}"
           if [ -z "${paths}" ]; then
             echo 'matrix={"module_path":[]}' >> "$GITHUB_OUTPUT"
             echo 'count=0' >> "$GITHUB_OUTPUT"
