@@ -39,4 +39,8 @@
 [submodule "submodules/logos-monero-wallet-ui"]
 	path = submodules/logos-monero-wallet-ui
 	url = https://github.com/marclawclaw/logos-monero-wallet-ui
-	branch = zxmr-intents
+	branch = zxmr-intents-automate
+[submodule "submodules/logos-execution-zone-wallet-ui"]
+	path = submodules/logos-execution-zone-wallet-ui
+	url = https://github.com/marclawclaw/logos-execution-zone-wallet-ui
+	branch = zxmr-accounts-select
