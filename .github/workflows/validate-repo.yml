@@ -18,11 +18,9 @@ on:
       - 'logos-repo.json'
       - 'includes.json'
       - '.github/workflows/validate-repo.yml'
+  # No `paths` here: `main` requires this check, and a required check that a
+  # path filter skips leaves the pull request blocked for good.
   pull_request:
-    paths:
-      - 'logos-repo.json'
-      - 'includes.json'
-      - '.github/workflows/validate-repo.yml'
   workflow_dispatch: {}
 
 permissions:
