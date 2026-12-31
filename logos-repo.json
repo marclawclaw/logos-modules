@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "marclawclaw-modules",
   "displayName": "marclawclaw's Logos Modules",
-  "description": "Logos modules for the zXMR bridge, built by marclawclaw.",
+  "description": "Logos modules and apps built by marclawclaw: the zXMR bridge, and Hurdling Cats, one chat app for several messengers.",
   "homepage": "https://github.com/marclawclaw/logos-modules",
   "indexUrl": "https://github.com/marclawclaw/logos-modules/releases/download/index/index.json",
   "trustedSigners": []
