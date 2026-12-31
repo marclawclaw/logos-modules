@@ -41,20 +41,26 @@ jobs:
           paths="$(git config --file .gitmodules --get-regexp 'submodule\..*\.path$' 2>/dev/null \
                    | awk '{print $2}' | sort -u || true)"
           # A submodule whose module is not at its root names the
-          # subdirectory with `module = <dir>` in .gitmodules.
+          # subdirectory with `module = <dir>` in .gitmodules, once for
+          # each module if it has several. `variants = <list>` limits
+          # what is built, for modules that don't support every platform.
           resolved=""
           for p in ${paths}; do
-            sub="$(git config --file .gitmodules --get "submodule.${p}.module" || true)"
-            resolved="${resolved} ${p}${sub:+/${sub}}"
+            subs="$(git config --file .gitmodules --get-all "submodule.${p}.module" || true)"
+            variants="$(git config --file .gitmodules --get "submodule.${p}.variants" || true)"
+            for sub in ${subs:-.}; do
+              path="${p}/${sub}"
+              resolved="${resolved} ${path%/.}=${variants}"
+            done
           done
           paths="${resolved}"
           if [ -z "${paths}" ]; then
-            echo 'matrix={"module_path":[]}' >> "$GITHUB_OUTPUT"
+            echo 'matrix={"include":[]}' >> "$GITHUB_OUTPUT"
             echo 'count=0' >> "$GITHUB_OUTPUT"
             echo "No submodules declared in .gitmodules — nothing to release."
             exit 0
           fi
-          matrix="$(printf '%s\n' ${paths} | jq -R . | jq -cs '{module_path: .}')"
+          matrix="$(printf '%s\n' ${paths} | jq -Rc --arg all "darwin-arm64,linux-amd64,linux-arm64,windows-x86_64" 'split("=") | {module_path: .[0], variants: (if .[1] == "" then $all else .[1] end)}' | jq -cs '{include: .}')"
           count="$(printf '%s\n' ${paths} | wc -l | tr -d ' ')"
           echo "matrix=${matrix}" >> "$GITHUB_OUTPUT"
           echo "count=${count}"  >> "$GITHUB_OUTPUT"
@@ -70,5 +76,6 @@ jobs:
     uses: ./.github/workflows/_release-module.yml
     with:
       module_path: ${{ matrix.module_path }}
+      variants: ${{ matrix.variants }}
       force_build: ${{ inputs.force_build }}
     secrets: inherit

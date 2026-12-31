@@ -1,0 +1,43 @@
+name: Release hurdling-cats
+
+# Releases the packages of Hurdling Cats together: they are in one repository
+# and have one version. Each is built, verified and published on its own by the
+# local _release-module.yml, like every other module here.
+#
+# Freenet and Ratspeak are not in this list: their NO_RELEASE files in the
+# repository say why. Keep the list the same as in .gitmodules, which
+# release-all.yml reads.
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: "Force build — replace the current published release if it has the same version."
+        type: boolean
+        default: false
+
+# Forked repos default to a read-only GITHUB_TOKEN.
+permissions:
+  contents: write
+
+jobs:
+  release:
+    strategy:
+      fail-fast: false
+      matrix:
+        module:
+          - hub
+          - ui
+          - protocols/matrix/adapter
+          - protocols/matrix/settings
+          - protocols/logos/adapter
+          - protocols/logos/settings
+          - protocols/signal/adapter
+          - protocols/signal/settings
+    uses: ./.github/workflows/_release-module.yml
+    with:
+      module_path: submodules/hurdling-cats/${{ matrix.module }}
+      # The only platform that Hurdling Cats is made for and tested on.
+      variants: linux-amd64
+      force_build: ${{ inputs.force_build }}
+    secrets: inherit

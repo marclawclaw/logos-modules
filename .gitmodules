@@ -44,3 +44,16 @@
 	path = submodules/logos-execution-zone-wallet-ui
 	url = https://github.com/marclawclaw/logos-execution-zone-wallet-ui
 	branch = zxmr-accounts-select
+[submodule "submodules/hurdling-cats"]
+	path = submodules/hurdling-cats
+	url = https://github.com/marclawclaw/hurdling-cats
+	branch = main
+	module = hub
+	module = ui
+	module = protocols/matrix/adapter
+	module = protocols/matrix/settings
+	module = protocols/logos/adapter
+	module = protocols/logos/settings
+	module = protocols/signal/adapter
+	module = protocols/signal/settings
+	variants = linux-amd64
